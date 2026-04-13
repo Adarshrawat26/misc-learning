@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Rock Paper Scissors with Sounds</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .choice {
+      background: #ffffff10;
+      border: 2px solid #ffffff30;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      user-select: none;
+    }
+    .choice:hover {
+      transform: scale(1.1);
+      background: #ffffff30;
+    }
+    .results {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+    .scoreboard {
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+    button.play-again {
+      padding: 10px 20px;
+      font-size: 1em;
+      background: #fff;
+      color: #2a5298;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button.play-again:hover {
+      background: #eee;
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors ✊ ✋ ✌️</h1>
+  <div class="scoreboard">
+    Player: <span id="player-score">0</span> |
+    Computer: <span id="computer-score">0</span>
+  </div>
+  <div class="choices">
+    <div class="choice" data-choice="Rock">🪨 Rock</div>
+    <div class="choice" data-choice="Paper">📄 Paper</div>
+    <div class="choice" data-choice="Scissors">✂️ Scissors</div>
+  </div>
+  <div class="results" id="results"></div>
+  <button class="play-again" style="display:none;" id="play-again">Play Again</button>
+
+  <!-- Sound Effects -->
+  <audio id="click-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.wav"></audio>
+  <audio id="win-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-level-completed-2059.wav"></audio>
+  <audio id="lose-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.wav"></audio>
+
+  <script>
+    const choices = document.querySelectorAll('.choice');
+    const results = document.getElementById('results');
+    const playerScoreSpan = document.getElementById('player-score');
+    const computerScoreSpan = document.getElementById('computer-score');
+    const playAgainButton = document.getElementById('play-again');
+    let playerScore = 0;
+    let computerScore = 0;
+
+    const clickSound = document.getElementById('click-sound');
+    const winSound = document.getElementById('win-sound');
+    const loseSound = document.getElementById('lose-sound');
+
+    const options = ['Rock', 'Paper', 'Scissors'];
+
+    function computerPlay() {
+      return options[Math.floor(Math.random() * options.length)];
+    }
+
+    function determineWinner(player, computer) {
+      if (player === computer) return 'draw';
+      if (
+        (player === 'Rock' && computer === 'Scissors') ||
+        (player === 'Paper' && computer === 'Rock') ||
+        (player === 'Scissors' && computer === 'Paper')
+      ) return 'player';
+      return 'computer';
+    }
+
+    function playRound(playerChoice) {
+      clickSound.currentTime = 0;
+      clickSound.play();
+
+      const computerChoice = computerPlay();
+      const winner = determineWinner(playerChoice, computerChoice);
+      let resultText = `You chose <strong>${playerChoice}</strong>. Computer chose <strong>${computerChoice}</strong>.<br/>`;
+
+      if (winner === 'draw') {
+        resultText += "<span style='color: yellow;'>It's a draw!</span>";
+      } else if (winner === 'player') {
+        resultText += "<span style='color: #4caf50;'>You win this round!</span>";
+        playerScore++;
+        winSound.currentTime = 0;
+        winSound.play();
+      } else {
+        resultText += "<span style='color: #f44336;'>Computer wins this round!</span>";
+        computerScore++;
+        loseSound.currentTime = 0;
+        loseSound.play();
+      }
+
+      playerScoreSpan.textContent = playerScore;
+      computerScoreSpan.textContent = computerScore;
+
+      results.innerHTML = resultText;
+      results.classList.add('fade-in');
+      setTimeout(() => results.classList.remove('fade-in'), 400);
+
+      if (playerScore === 5 || computerScore === 5) {
+        if (playerScore === 5) {
+          results.innerHTML += "<br/><strong style='color:#4caf50;font-size:1.2em;'>🎉 You won the game!</strong>";
+        } else {
+          results.innerHTML += "<br/><strong style='color:#f44336;font-size:1.2em;'>💻 Computer won the game!</strong>";
+        }
+        choices.forEach(c => c.style.pointerEvents = 'none');
+        playAgainButton.style.display = 'inline-block';
+      }
+    }
+
+    choices.forEach(choice => {
+      choice.addEventListener('click', () => {
+        const playerChoice = choice.getAttribute('data-choice');
+        playRound(playerChoice);
+      });
+    });
+
+    playAgainButton.addEventListener('click', () => {
+      playerScore = 0;
+      computerScore = 0;
+      playerScoreSpan.textContent = playerScore;
+      computerScoreSpan.textContent = computerScore;
+      results.textContent = '';
+      choices.forEach(c => c.style.pointerEvents = 'auto');
+      playAgainButton.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

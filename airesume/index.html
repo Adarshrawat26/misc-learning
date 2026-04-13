@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prompt Evaluator</title>
+</head>
+<body>
+  <h2>AI Prompt Evaluation</h2>
+  <textarea id="prompt1" placeholder="Enter Prompt 1"></textarea><br><br>
+  <textarea id="prompt2" placeholder="Enter Prompt 2"></textarea><br><br>
+  <button onclick="runEvaluation()">Evaluate</button>
+
+  <h3>Results:</h3>
+  <div id="output1"></div>
+  <div id="output2"></div>
+
+  <script>
+    async function runEvaluation() {
+      const prompt1 = document.getElementById("prompt1").value;
+      const prompt2 = document.getElementById("prompt2").value;
+
+      const apiKey = "YOUR_OPENAI_API_KEY_HERE"; // <-- Replace this with your actual key
+
+      async function fetchResponse(prompt) {
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: "gpt-3.5-turbo",
+            messages: [{ role: "user", content: prompt }],
+            max_tokens: 100
+          })
+        });
+        const data = await res.json();
+        return data.choices[0].message.content.trim();
+      }
+      if (!data.choices || !data.choices[0]) {
+  return "⚠️ Error: No response from AI.";
+}
+        if (!prompt1 || !prompt2) {
+            document.getElementById("output1").innerText = "Please enter both prompts.";
+            document.getElementById("output2").innerText = "";
+            return;
+        }
+
+      document.getElementById("output1").innerText = "Loading...";
+      document.getElementById("output2").innerText = "Loading...";
+
+      const [res1, res2] = await Promise.all([
+        fetchResponse(prompt1),
+        fetchResponse(prompt2)
+      ]);
+
+      document.getElementById("output1").innerText = `Response 1:\n${res1}`;
+      document.getElementById("output2").innerText = `Response 2:\n${res2}`;
+    }
+  </script>
+</body>
+</html>

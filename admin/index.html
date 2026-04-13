@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F4FAFD;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar ul li a i {
+            margin-right: 10px;
+        }
+
+        .sidebar ul li a.active {
+            font-weight: bold;
+            color: #4A90E2;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .topbar input[type="search"] {
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            width: 300px;
+        }
+
+        .welcome {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .activities, .announcements, .quick-links, .calendar, .events {
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .calendar-view {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .calendar-view button {
+            background-color: #4A90E2;
+            color: white;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .quick-links a {
+            display: block;
+            margin-bottom: 10px;
+            color: #4A90E2;
+            text-decoration: none;
+        }
+
+        .calendar table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .calendar table th, .calendar table td {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .user-profile .user-name {
+            font-size: 18px;
+        }
+
+        .logout-button {
+            display: flex;
+            align-items: center;
+            background-color: #4A90E2;
+            color: white;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 20px;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .logout-button i {
+            margin-right: 10px;
+        }
+
+        /* Additional styles for responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 10px;
+            }
+
+            .topbar input[type="search"] {
+                width: 100%;
+            }
+
+            .card {
+                padding: 10px;
+            }
+
+            .calendar-view {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <img src="logo.png" alt="Logo">
+            <ul>
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#">Manage Startups</a></li>
+                <li><a href="#">Allocate</a></li>
+                <li><a href="#">Schedule Meetings</a></li>
+                <li><a href="#">Infrastructure</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="#">Manage Profile</a></li>
+            </ul>
+            <a href="#" class="logout-button"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+        <div class="content">
+            <div class="topbar">
+                <input type="search" placeholder="Search">
+                <div class="user-profile">
+                    <img src="user-avatar.png" alt="User Avatar">
+                    <span class="user-name">Evan Yates</span>
+                </div>
+            </div>
+            <div class="welcome">Welcome, Admin</div>
+            <div class="card activities">
+                <h2>Activities</h2>
+                <ul>
+                    <li>Review completion - Name of Startup</li>
+                    <li>Review completion - Name of Startup</li>
+                    <li>Review completion - Name of Startup</li>
+                    <li>Review completion - Name of Startup</li>
+                </ul>
+            </div>
+            <div class="card announcements">
+                <h2>Announcements</h2>
+                <ul>
+                    <li>Startup Pitch day - 15th July, 2024</li>
+                    <li>Policy update - 1st July, 2024</li>
+                    <li>System Maintenance - 3rd July, 2024</li>
+                    <li>New Feature release</li>
+                </ul>
+            </div>
+            <div class="card quick-links">
+                <h2>Quick Links</h2>
+                <a href="#">Review Startups</a>
+                <a href="#">Assign Panel</a>
+                <a href="#">Add Evaluation</a>
+                <a href="#">View Startup Profiles</a>
+            </div>
+            <div class="card calendar">
+                <h2>Calendar View</h2>
+                <div class="calendar-view">
+                    <table>
+                        <tr>
+                            <th>Su</th>
+                            <th>Mo</th>
+                            <th>Tu</th>
+                            <th>We</th>
+                            <th>Th</th>
+                            <th>Fr</th>
+                            <th>Sa</th>
+                        </tr>
+                        <!-- Calendar dates -->
+                        <tr>
+                            <td>27</td>
+                            <td>28</td>
+                            <td>29</td>
+                            <td>30</td>
+                            <td>31</td>
+                            <td>1</td>
+                            <td>2</td>
+                        </tr>
+                        <!-- Add more rows as needed -->
+                    </table>
+                    <button>Add</button>
+                </div>
+            </div>
+            <div class="card events">
+                <h2>July</h2>
+                <ul>
+                    <li>Presentation of the new department - Today | 5:00 PM</li>
+                    <li>Startup Pitch Day - July 15th | 5:00 PM</li>
+                    <li>Submission of the Reports - July 20th | 5:00 PM</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

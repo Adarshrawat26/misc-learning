@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="ef"></p>
+    <script>
+        let text = "hi this is web designing class";
+        let charArray = text.split('');
+        console.log(charArray);
+        let newText = charArray.join('');
+        console.log(newText);
+        document.getElementById("ef").innerHTML = text;
+        
+    </script>
+</body>
+</html>

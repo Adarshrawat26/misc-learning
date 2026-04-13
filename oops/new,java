@@ -1,0 +1,9 @@
+class commandDema{
+    public static void main(String args[]){
+        int i=0;
+        i=integer.parseInt(args[o]);
+        System.out.println("The value of i in Integer is "+i);
+    }
+    System.out.print(args[i]+"");
+    System exit(0);
+} 
